@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever Valentine 💘</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow-x:hidden;
+    background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#ffdde1,#fcb69f);
+    background-size:400% 400%;
+    animation: gradientMove 12s ease infinite;
+    color:white;
+    text-align:center;
+}
+
+/* Animated Gradient */
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Floating Hearts */
+.heart{
+    position:fixed;
+    bottom:-10px;
+    font-size:20px;
+    animation: floatUp linear infinite;
+    opacity:0.8;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(0) rotate(0deg);opacity:1;}
+    100%{transform:translateY(-110vh) rotate(360deg);opacity:0;}
+}
+
+/* Sections */
+.section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+h1{
+    font-family:'Dancing Script',cursive;
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+p{
+    max-width:700px;
+    font-size:20px;
+    line-height:1.6;
+}
+
+button{
+    margin-top:30px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4d6d;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* Fade animation */
+.fade{
+    opacity:0;
+    transform:translateY(30px);
+    transition:1s;
+}
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<div class="section">
+    <h1>Post Valentine’s Day… But Forever Ours 💖</h1>
+    <p class="fade">
+        Valentine’s Day may be just one date on the calendar,
+        but loving you? That’s my everyday routine.
+        And today, I just want to say something simple…
+    </p>
+    <button onclick="scrollNext()">Read My Heart 💌</button>
+</div>
+
+<div class="section">
+    <h1>I Choose You</h1>
+    <p class="fade">
+        Not just for one Valentine’s Day.
+        Not just for cute pictures and sweet captions.
+        But for every February 14th…
+        Every random Tuesday…
+        Every lazy Sunday…
+        Every year of my life.
+    </p>
+</div>
+
+<div class="section">
+    <h1>My Forever Promise ✨</h1>
+    <p class="fade">
+        I want to spend every Valentine’s Day of my life with you.
+        Growing with you.
+        Laughing with you.
+        Fighting and making up with you.
+        Holding your hand when we’re young…
+        And still holding it when our hair turns grey.
+    </p>
+</div>
+
+<div class="section">
+    <h1>You Are My Always 💘</h1>
+    <p class="fade">
+        This is not just a post-Valentine message.
+        It’s a lifetime contract.
+        No expiry.
+        No return policy.
+        Just us.
+        Forever.
+    </p>
+</div>
+
+<script>
+
+/* Scroll to next section */
+function scrollNext(){
+    window.scrollBy({
+        top: window.innerHeight,
+        behavior: "smooth"
+    });
+}
+
+/* Fade in on scroll */
+const faders = document.querySelectorAll('.fade');
+window.addEventListener('scroll',()=>{
+    faders.forEach(el=>{
+        const rect = el.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 100){
+            el.classList.add('show');
+        }
+    });
+});
+
+/* Create Floating Hearts */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = ["❤️","💖","💘","💕","💞"][Math.floor(Math.random()*5)];
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (5 + Math.random()*5) + "s";
+    heart.style.fontSize = (15 + Math.random()*25) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },10000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
